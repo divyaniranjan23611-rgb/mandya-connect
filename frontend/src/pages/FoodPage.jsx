@@ -4,7 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Utensils, ChefHat, Clock, Star, Tag, ArrowLeft, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const API_URL = 'http://localhost:5000/api/food';
+import API_BASE_URL from '../config';
+
+const API_URL = `${API_BASE_URL}/food`;
+
 
 const FoodPage = () => {
   const [food, setFood] = useState([]);

@@ -4,7 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, MapPin, ArrowRight, Filter, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const API_URL = 'http://localhost:5000/api/places';
+import API_BASE_URL from '../config';
+
+const API_URL = `${API_BASE_URL}/places`;
+
 
 function ExplorePage() {
   const [places, setPlaces] = useState([]);

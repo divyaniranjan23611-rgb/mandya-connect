@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import { Calendar, MapPin, Tag, AlertCircle, Loader2, Sparkles } from 'lucide-react';
 
+import API_BASE_URL from '../config';
+
 const LiveEvents = () => {
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -11,7 +13,8 @@ const LiveEvents = () => {
     useEffect(() => {
         const fetchEvents = async () => {
             try {
-                const response = await axios.get('http://localhost:5000/api/events');
+                const response = await axios.get(`${API_BASE_URL}/events`);
+
                 setEvents(response.data);
                 setLoading(false);
             } catch (err) {

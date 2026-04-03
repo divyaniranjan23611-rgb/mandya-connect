@@ -4,7 +4,10 @@ import axios from 'axios';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { MapPin, Bus, Car, Globe, ArrowLeft, Clock, Info, CheckCircle, Navigation, Compass, Calendar, Pointer } from 'lucide-react';
 
-const API_URL = 'http://localhost:5000/api/places';
+import API_BASE_URL from '../config';
+
+const API_URL = `${API_BASE_URL}/places`;
+
 
 function PlaceDetailsPage() {
   const { id } = useParams();
